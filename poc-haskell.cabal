@@ -50,27 +50,54 @@ extra-doc-files:    CHANGELOG.md
 -- Extra source files to be distributed with the package, such as examples, or a tutorial module.
 -- extra-source-files:
 
-common warnings
-    ghc-options: -Wall
-
-executable poc-haskell
-    -- Import common warning flags.
-    import:           warnings
-
-    -- .hs or .lhs file containing the Main module.
-    main-is:          Main.hs
-
-    -- Modules included in this executable, other than Main.
-    other-modules:    Algo
-
-    -- LANGUAGE extensions used by modules in this package.
-    -- other-extensions:
+common shared-properties
+    -- Base language which the package is written in.
+    default-language: Haskell2010
 
     -- Other library packages from which modules are imported.
     build-depends:    base ^>=4.18.3.0
 
-    -- Directories containing source files.
-    hs-source-dirs:   app
+library
+    import:             shared-properties
+    exposed-modules:    Algo, Sample
+    hs-source-dirs:     app/src
 
-    -- Base language which the package is written in.
-    default-language: Haskell2010
+executable poc-haskell
+    import:             shared-properties
+    hs-source-dirs:     app
+    main-is:            Main.hs
+    build-depends:      poc-haskell,
+
+test-suite spec
+    import:             shared-properties
+    type:               exitcode-stdio-1.0
+    hs-source-dirs:     app/test
+    main-is:            Spec.hs
+    other-modules:      AlgoSpec, SampleSpec
+    build-depends:      poc-haskell,
+                        hspec >= 2.7,
+                        hspec-discover >= 2.7
+    ghc-options:        -Wall
+    build-tool-depends: hspec-discover:hspec-discover == 2.*
+
+
+-- common warnings
+--     ghc-options: -Wall
+
+-- executable poc-haskell
+--     import:             shared-properties
+--     build-depends:      algo
+--     -- Import common warning flags.
+--     import:           warnings
+
+--     -- .hs or .lhs file containing the Main module.
+--     main-is:          Main.hs
+
+--     -- Modules included in this executable, other than Main.
+--     other-modules:    Algo
+
+--     -- LANGUAGE extensions used by modules in this package.
+--     -- other-extensions:
+
+--     -- Directories containing source files.
+--     hs-source-dirs:   app    

@@ -1,8 +1,11 @@
 module Main where
+  
 import Algo
+import Sample
 
 main :: IO ()
 main = do
-  let res = bitonicArray 5 3 10
+  -- print (add 2 3)
+  -- let res = bitonicArray 5 3 10
+  let res = bitonicArray 7 2 5
   putStrLn $ unwords (map show res)
-  -- 3 4 5 6 7 <- returning wrong, should be 9 10 9 8 7 

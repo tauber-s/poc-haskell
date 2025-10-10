@@ -13,8 +13,10 @@ If you let it generate a simple project with sensible defaults, then you should 
 To build the project, run:
 ➜ cabal build
 
-
 To run the main executable, run:
 ➜ cabal run
+
+To run the test suite, run:
+➜ cabal test
 
 more: https://www.haskell.org/ghcup/steps/
