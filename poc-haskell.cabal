@@ -59,7 +59,7 @@ common shared-properties
 
 library
     import:             shared-properties
-    exposed-modules:    AlgoDeque, Sample
+    exposed-modules:    AlgoDeque, Sample, AlgoPreC
     hs-source-dirs:     app/src
 
 executable poc-haskell

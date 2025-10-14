@@ -1,7 +1,7 @@
 module AlgoDeque where
 
-bitonicArray :: Int -> Int -> Int -> [Int]
-bitonicArray n l r
+bitonicArrayD :: Int -> Int -> Int -> [Int]
+bitonicArrayD n l r
   | n > (r - l) * 2 + 1 = [-1]
   | otherwise = take n (increasing ++ decreasing) where
     decreasing = [r-1, r-2..l]
