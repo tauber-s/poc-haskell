@@ -1,7 +1,7 @@
-module AlgoSpec (spec) where
+module AlgoDequeSpec (spec) where
 
 import Test.Hspec
-import Algo
+import AlgoDeque
 
 spec :: Spec
 spec = describe "bitonicArray" $ do

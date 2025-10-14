@@ -1,6 +1,6 @@
 module Main where
   
-import Algo
+import AlgoDeque
 import Sample
 
 main :: IO ()

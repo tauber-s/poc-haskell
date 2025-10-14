@@ -1,4 +1,4 @@
-module Algo where
+module AlgoDeque where
 
 bitonicArray :: Int -> Int -> Int -> [Int]
 bitonicArray n l r

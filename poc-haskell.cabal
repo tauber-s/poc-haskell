@@ -59,7 +59,7 @@ common shared-properties
 
 library
     import:             shared-properties
-    exposed-modules:    Algo, Sample
+    exposed-modules:    AlgoDeque, Sample
     hs-source-dirs:     app/src
 
 executable poc-haskell
@@ -73,7 +73,7 @@ test-suite spec
     type:               exitcode-stdio-1.0
     hs-source-dirs:     app/test
     main-is:            Spec.hs
-    other-modules:      AlgoSpec, SampleSpec
+    other-modules:      AlgoDequeSpec, SampleSpec
     build-depends:      poc-haskell,
                         hspec >= 2.7,
                         hspec-discover >= 2.7
@@ -86,7 +86,7 @@ test-suite spec
 
 -- executable poc-haskell
 --     import:             shared-properties
---     build-depends:      algo
+--     build-depends:      algoDeque
 --     -- Import common warning flags.
 --     import:           warnings
 
@@ -94,7 +94,7 @@ test-suite spec
 --     main-is:          Main.hs
 
 --     -- Modules included in this executable, other than Main.
---     other-modules:    Algo
+--     other-modules:    AlgoDeque
 
 --     -- LANGUAGE extensions used by modules in this package.
 --     -- other-extensions:
